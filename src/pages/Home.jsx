@@ -146,7 +146,7 @@ export default function Home() {
       </Section>
 
       <Section title="Our Commitment to You" intro="From the first conversation to the final introduction, this is what you can expect from us.">
-        <Photo name="handshake" alt="Two people shaking hands" className="mb-4 h-[220px] object-[50%_60%] sm:h-[320px]" />
+        <Photo name="joined-hands" alt="Four people joining hands over a table" className="mb-4 h-[220px] object-[50%_55%] sm:h-[360px]" />
         <div className="grid gap-4 md:grid-cols-2">
           <Card icon="chat" title="Clear information">You receive the broker’s details, our role and any fee we receive from the broker in writing, before any introduction.</Card>
           <Card icon="check" title="Your decision">We introduce you only after you agree. You can stop at any step, and we never tell you what to trade.</Card>
