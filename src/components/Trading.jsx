@@ -1,5 +1,6 @@
 import Icon from './Icons';
 import { Button, CardNum, CardTitle, CheckList, Chip, Container, H2, Ic, InfoCard, ListTitle, Muted, Small, SplitHead } from './ui';
+import { LicenceNotice } from './Licence';
 import { ACCOUNT_TYPES, BROKER_STEPS, MARKETS, PLATFORMS, TRADING_RISK } from '../data/markets';
 
 export function RiskNote({ className = '' }) {
@@ -18,8 +19,8 @@ export function MarketsSection() {
       <Container>
         <SplitHead chip="Investment & Trading Access" title={<>Global Markets, Through<br />Regulated <Muted>Brokers.</Muted></>}>
           <Small>
-            Access World Markets Through A Regulated Broker That Suits You. We Introduce Eligible Clients; The Broker Provides The Account, Platform,
-            Pricing And Trading Services.
+            These are markets that licensed brokers commonly offer. We introduce eligible clients; the broker provides the account, platform, pricing
+            and trading services.
           </Small>
           <Button to="/services#accounts" variant="outline" size="sm">Account types explained</Button>
         </SplitHead>
@@ -34,7 +35,8 @@ export function MarketsSection() {
           ))}
         </div>
 
-        <RiskNote className="mt-8" />
+        <LicenceNotice className="mt-8" />
+        <RiskNote className="mt-3" />
       </Container>
     </section>
   );
@@ -47,8 +49,8 @@ export function AccountsSection() {
       <Container>
         <SplitHead chip="Before You Open A Trading Account" title={<>Account Types &amp;<br />Platforms <Muted>Explained.</Muted></>}>
           <Small>
-            Brokers Usually Offer Several Account Types And Platforms. Here Is What The Common Options Mean, So You Can Compare Them With Confidence.
-            Exact Minimums, Spreads, Commissions And Leverage Are Set By Each Broker.
+            Brokers usually offer several account types and platforms. Here is what the common options mean, so you can compare them with confidence.
+            Exact minimums, spreads, commissions and leverage are set by each broker.
           </Small>
         </SplitHead>
 
@@ -95,7 +97,7 @@ export function AccountsSection() {
               </InfoCard>
             ))}
           </div>
-          <Small className="mt-5">These Steps Are Carried Out Directly With The Broker, Under Its Own Terms And Regulation.</Small>
+          <Small className="mt-5">These steps are carried out directly with the broker, under its own terms and regulation.</Small>
         </div>
 
         <InfoCard className="mt-[70px]">
@@ -113,7 +115,8 @@ export function AccountsSection() {
           />
         </InfoCard>
 
-        <RiskNote className="mt-8" />
+        <LicenceNotice className="mt-8" />
+        <RiskNote className="mt-3" />
       </Container>
     </section>
   );

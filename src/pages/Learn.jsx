@@ -77,7 +77,7 @@ export default function Learn() {
         crumb="Learning Centre"
         chip="Learning Centre"
         title={<>Understand Before<br /><Muted>You Decide.</Muted></>}
-        sub="Plain-Language Explanations Of The Financial Terms You Will Meet, And Simple Checklists To Use Before Opening An Account, Borrowing, Buying Insurance Or Investing."
+        sub="Plain-language explanations of trading terms, and simple checklists to use before you choose a broker, open an account or trade."
       >
         <Button href="#glossary">Browse the glossary</Button>
         <Button href="#checklists" variant="outline">Decision checklists</Button>
@@ -86,8 +86,8 @@ export default function Learn() {
       {/* ============ GLOSSARY ============ */}
       <Panel id="glossary" className="scroll-mt-[90px]">
         <Container>
-          <SplitHead chip="Financial Glossary" title={<>Key Terms,<br />Explained <Muted>Simply.</Muted></>}>
-            <Small>Banking, Finance, Insurance, Investing And Islamic Finance Terms, Explained Without Jargon. Search Or Filter By Topic.</Small>
+          <SplitHead chip="Trading Glossary" title={<>Key Terms,<br />Explained <Muted>Simply.</Muted></>}>
+            <Small>Trading, account and cost terms, explained without jargon. Search or filter by topic.</Small>
           </SplitHead>
           <Glossary />
         </Container>
@@ -97,7 +97,7 @@ export default function Learn() {
       <section id="checklists" className="scroll-mt-[110px] py-20 md:py-[110px]">
         <Container>
           <SplitHead chip="Decision Checklists" title={<>Four Quick Checks<br />Before <Muted>You Commit.</Muted></>}>
-            <Small>Whichever Provider You Choose, These Questions Help You Avoid The Most Common Surprises.</Small>
+            <Small>Whichever provider you choose, these questions help you avoid the most common surprises.</Small>
           </SplitHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CHECKLISTS.map(({ title, items }, i) => (
@@ -113,7 +113,7 @@ export default function Learn() {
 
       <Cta
         title="Still Have Questions?"
-        sub="Our Team Is Happy To Explain Any Term Or Option Before You Make A Decision."
+        sub="Our team is happy to explain any term or option before you make a decision."
         primary={{ to: '/contact', children: 'Ask our team' }}
         secondary={{ to: '/services', children: 'Explore our services' }}
       />

@@ -16,7 +16,7 @@ export function H1({ children, className = '', as: Tag = 'h2' }) {
 
 export function H2({ children, className = '' }) {
   return (
-    <h2 className={`mt-4 text-[clamp(32px,3.9vw,50px)] font-normal leading-[1.12] tracking-[-0.025em] ${className}`}>
+    <h2 className={`text-[24px] font-medium leading-snug tracking-[-0.015em] sm:text-[28px] ${className}`}>
       {children}
     </h2>
   );
@@ -45,7 +45,7 @@ const BTN_SIZE = { md: 'h-[46px] px-6 text-sm', sm: 'h-10 px-5 text-[13px]' };
 const BTN_VARIANT = {
   orange: 'bg-brand text-white shadow-[0_8px_20px_-8px_rgba(255,90,31,.7)] hover:bg-brand-dark',
   outline: 'border-[1.5px] border-ink bg-white text-ink hover:bg-ink hover:text-white',
-  white: 'bg-white text-ink',
+  white: 'bg-white text-ink hover:bg-panel',
 };
 
 export function Button({ to, href, variant = 'orange', size = 'md', className = '', children, ...rest }) {
@@ -89,7 +89,7 @@ export function Container({ children, className = '' }) {
 
 export function Panel({ children, className = '', id }) {
   return (
-    <section id={id} className={`mx-auto w-[calc(100%-16px)] max-w-[1400px] rounded-[28px] bg-panel py-20 sm:w-[calc(100%-48px)] md:rounded-panel md:pb-[90px] md:pt-[130px] ${className}`}>
+    <section id={id} className={`mx-auto w-[calc(100%-16px)] max-w-[1400px] rounded-[28px] bg-panel py-10 sm:w-[calc(100%-48px)] md:py-14 ${className}`}>
       {children}
     </section>
   );
@@ -129,7 +129,7 @@ export function ListTitle({ children, className = 'text-grey' }) {
 export function InfoCard({ children, dark = false, className = '' }) {
   return (
     <div
-      className={`flex flex-col gap-3.5 rounded-card border p-8 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,.25)] ${
+      className={`flex flex-col gap-3.5 rounded-card border p-8 ${
         dark ? 'border-night bg-night text-white [&_p]:text-[#bdbdbd]' : 'border-line bg-white'
       } ${className}`}
     >
@@ -170,14 +170,14 @@ export function HeroLines({ tall = false }) {
 /* ---------- Inner page hero ---------- */
 export function PageHero({ crumb, chip, title, sub, children, lines = true }) {
   return (
-    <section className="relative overflow-hidden pb-[70px] pt-20 text-center">
+    <section className="pb-10 pt-12 text-center">
       {lines && <HeroLines />}
       <Container className="relative z-10">
         <div className="mb-[18px] flex justify-center gap-2 text-xs text-grey">
-          <Link to="/" className="hover:text-brand">Home</Link> / <span>{crumb}</span>
+          <Link to="/">Home</Link> / <span>{crumb}</span>
         </div>
         <Chip className="bg-[#efefef]">{chip}</Chip>
-        <h1 className="mb-[22px] mt-5 text-[clamp(40px,6.4vw,92px)] font-medium leading-[1.04] tracking-[-0.035em]">{title}</h1>
+        <h1 className="mb-3 mt-4 text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-[34px]">{title}</h1>
         {sub && <p className="mx-auto mb-[30px] max-w-[640px] text-[15px] leading-[1.55] text-grey">{sub}</p>}
         {children && <div className="flex flex-wrap justify-center gap-2.5">{children}</div>}
       </Container>

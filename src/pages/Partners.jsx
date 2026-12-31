@@ -2,16 +2,13 @@ import { Button, CardNum, CardTitle, CheckList, Chip, Container, Cta, H2, Ic, In
 import { SITE } from '../data/site';
 
 const PARTNER_TYPES = [
-  ['card', 'grey', 'Banks', 'Personal, business and private banking, salary accounts and payment services.'],
-  ['trend', 'yellow', 'Lenders & Finance Companies', 'Personal loans, credit cards, mortgages, auto finance and SME facilities.'],
-  ['broadcast', 'orange', 'Insurers & Insurance Brokers', 'Health, life, motor, home, travel and business cover.'],
-  ['bolt', 'grey', 'Regulated Brokers', 'Investment and trading accounts across forex, metals, indices and shares.'],
-  ['clock', 'yellow', 'Wealth & Investment Managers', 'Advisory and discretionary mandates for private clients, families and foundations.'],
-  ['search', 'orange', 'Islamic Finance Providers', 'Shariah-compliant banking, financing, takaful and swap-free accounts.'],
+  ['bolt', 'orange', 'Licensed Brokers', 'Brokers that offer accounts in markets such as forex, metals, indices and shares.'],
+  ['trend', 'yellow', 'Investment Platforms', 'Licensed platforms that give clients access to shares, ETFs and other investments.'],
+  ['card', 'grey', 'Swap-Free Account Providers', 'Licensed brokers that offer swap-free (Islamic) trading accounts.'],
 ];
 
 const WE_DO = [
-  'Understand each client’s needs and check basic eligibility',
+  'Check each client’s eligibility and identity',
   'Explain your products and terms in plain language',
   'Give every client a written disclosure naming you and your regulator',
   'Introduce only clients who choose to proceed',
@@ -20,9 +17,9 @@ const WE_DO = [
 
 const YOU_DO = [
   'Carry out your own KYC, AML and suitability checks',
-  'Open accounts, approve applications or issue policies',
+  'Approve applications and open accounts',
   'Hold and manage all client funds',
-  'Service the client, handle claims and resolve disputes',
+  'Execute trades, service the client and resolve disputes',
   'Remain fully responsible under your own licence and regulator',
 ];
 
@@ -30,7 +27,7 @@ const STANDARDS = [
   ['Regulated partners only', 'We work only with institutions licensed by a recognised authority, verified in the regulator’s public register.'],
   ['Disclosure first', 'Clients are told who you are, who regulates you and what we receive before any referral is made.'],
   ['No client funds', 'We never accept, hold or transfer client money. Funds move only between the client and you.'],
-  ['No pressure selling', 'We never guarantee approvals, rates or returns, and clients are always free not to proceed.'],
+  ['No pressure selling', 'We never guarantee approvals or returns, and clients are always free not to proceed.'],
 ];
 
 const ONBOARDING = [
@@ -48,7 +45,7 @@ export default function Partners() {
         crumb="Partners"
         chip="For Financial Institutions"
         title={<>Partner With<br /><Muted>Bhaarat Sky.</Muted></>}
-        sub="We Introduce Informed, Prepared Clients To Regulated Banks, Lenders, Insurers, Brokers And Wealth Managers In The UAE, With Transparency Built Into Every Referral."
+        sub="We introduce informed clients in the UAE to licensed brokers, with a written disclosure before every referral."
       >
         <Button href={`mailto:${SITE.email}?subject=${encodeURIComponent('Partnership enquiry')}`}>Become a partner</Button>
         <Button href="#onboarding" variant="outline">How onboarding works</Button>
@@ -57,8 +54,8 @@ export default function Partners() {
       {/* ============ WHO WE PARTNER WITH ============ */}
       <Panel>
         <Container>
-          <SplitHead chip="Who We Partner With" title={<>Regulated Providers<br />Across <Muted>Every Sector.</Muted></>}>
-            <Small>Our Clients Need Banking, Finance, Insurance, Investment And Wealth Services. We Partner With Regulated Institutions That Provide Them.</Small>
+          <SplitHead chip="Who We Partner With" title={<>Licensed Brokers<br />And <Muted>Platforms.</Muted></>}>
+            <Small>Our licence covers introduction only, so we partner with licensed firms that provide the account and execute the trades.</Small>
           </SplitHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PARTNER_TYPES.map(([icon, tone, title, text]) => (
@@ -76,7 +73,7 @@ export default function Partners() {
       <section className="py-20 md:py-[110px]">
         <Container>
           <SplitHead chip="Clear Roles" title={<>We Introduce.<br />You <Muted>Provide.</Muted></>}>
-            <Small>Our Introducer Model Keeps Responsibilities Clearly Separated, So Clients, Partners And Regulators Always Know Who Does What.</Small>
+            <Small>Our introducer model keeps responsibilities clearly separated, so clients, partners and regulators always know who does what.</Small>
           </SplitHead>
           <div className="grid gap-5 md:grid-cols-2">
             <InfoCard>
@@ -95,7 +92,7 @@ export default function Partners() {
       <Panel>
         <Container>
           <SplitHead chip="Our Standards" title={<>Commitments We Make<br />To <Muted>Every Partner.</Muted></>}>
-            <Small>These Standards Protect Our Clients And Our Partners’ Reputations Alike.</Small>
+            <Small>These standards protect our clients and our partners’ reputations alike.</Small>
           </SplitHead>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STANDARDS.map(([title, text], i) => (
@@ -109,12 +106,12 @@ export default function Partners() {
 
           <div id="onboarding" className="mt-[90px] scroll-mt-[110px]">
             <SplitHead chip="Partner Onboarding" title={<>Four Steps To<br />A <Muted>Partnership.</Muted></>}>
-              <Small>Every Partnership Starts With Due Diligence And A Written Agreement, Before Any Client Is Introduced.</Small>
+              <Small>Every partnership starts with due diligence and a written agreement, before any client is introduced.</Small>
             </SplitHead>
             <div className="grid gap-5">
               {ONBOARDING.map(([title, text], i) => (
                 <article key={title} className="group grid items-center gap-4 rounded-card bg-white p-[30px] md:grid-cols-[120px_1fr_1.4fr] md:gap-10 md:p-10">
-                  <span className="text-[56px] font-medium leading-none tracking-[-.04em] text-mute transition-colors duration-300 group-hover:text-brand">
+                  <span className="text-[56px] font-medium leading-none tracking-[-.04em] text-mute">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <h3 className="text-[24px] font-medium tracking-[-.02em]">{title}</h3>
@@ -147,7 +144,7 @@ export default function Partners() {
 
       <Cta
         title="Let’s Build A Partnership"
-        sub="Tell Us About Your Institution, Your Products And The Clients You Serve. Our Team Will Arrange An Introduction Call."
+        sub="Tell us about your institution, your products and the clients you serve. Our team will arrange an introduction call."
         primary={{ href: `mailto:${SITE.email}?subject=${encodeURIComponent('Partnership enquiry')}`, children: 'Email our partnerships team' }}
         secondary={{ to: '/contact', children: 'Use the contact form' }}
       />

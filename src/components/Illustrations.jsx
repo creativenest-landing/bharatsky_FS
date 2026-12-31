@@ -176,7 +176,7 @@ export function Marquee({ words }) {
    App screen mockups
    ========================================================= */
 const mockCard =
-  'min-h-[240px] overflow-hidden rounded-xl border border-line bg-[#f7f7f7] text-[10px] text-[#333] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,.2)]';
+  'min-h-[240px] overflow-hidden rounded-xl border border-line bg-[#f7f7f7] text-[10px] text-[#333]';
 const mockBody = 'm-3 rounded-[10px] border border-[#eee] bg-white p-3.5';
 const btnDark = 'whitespace-nowrap rounded-full bg-ink px-2.5 py-1.5 text-[9px] text-white';
 const line = 'block h-[5px] w-full rounded bg-[#eee]';
@@ -237,7 +237,7 @@ export function MockCards() {
             </div>
             <div className="flex flex-col gap-[7px] rounded-lg border border-[#eee] p-2">
               <b className="text-[10px] font-semibold">Service</b>
-              <span className={`${tinyChip} w-fit py-[3px]`}>Business Banking</span>
+              <span className={`${tinyChip} w-fit py-[3px]`}>Broker Introduction</span>
               <span className={line} /><span className={line} /><span className={`${line} w-3/5!`} />
             </div>
           </div>
@@ -319,9 +319,9 @@ const TAG_TONE = {
 };
 
 const DASH_COLS = [
-  ['ENQUIRY', [['orange', 'Personal', 'Salary account & credit card'], ['grey', 'Business', 'Free-zone company account']]],
-  ['DISCLOSURE SENT', [['blue', 'Mortgage', 'Home finance introduction'], ['grey', 'Islamic', 'Shariah-compliant financing']]],
-  ['INTRODUCED', [['orange', 'SME', 'Working capital facility'], ['grey', 'Investment', 'Brokerage account referral']]],
+  ['ENQUIRY', [['orange', 'Personal', 'First trading account'], ['grey', 'Business', 'Corporate account']]],
+  ['DISCLOSURE SENT', [['blue', 'Personal', 'Broker details shared'], ['grey', 'Islamic', 'Swap-free account option']]],
+  ['INTRODUCED', [['orange', 'Business', 'Referred to broker'], ['grey', 'Personal', 'Brokerage account referral']]],
 ];
 
 const STATUS = [

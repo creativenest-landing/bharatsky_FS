@@ -5,16 +5,16 @@ import { CMA_LICENCE, LEGAL_LINKS, LICENCE, SITE } from '../data/site';
 const UPDATED = '26 October 2026';
 
 /* Shared wrapper: hero + readable prose column + links to the other legal documents */
-function LegalPage({ title, first, second, updated = UPDATED, children }) {
+export function LegalPage({ title, first, second, updated = UPDATED, children }) {
   useTitle(title);
   const { pathname } = useLocation();
   return (
     <>
       <PageHero crumb={title} chip="Legal" lines={false} title={<>{first} <Muted>{second}</Muted></>} sub={`Last updated: ${updated}`} />
       <Panel>
-        <Container className="max-w-[820px] [&_a]:text-brand [&_a]:underline [&_h2]:mb-3.5 [&_h2]:mt-[50px] [&_h2]:text-[26px] [&_h2]:font-medium [&_h2]:tracking-[-.015em] [&_h2:first-child]:mt-0 [&_li]:text-[15px] [&_li]:leading-[1.75] [&_li]:text-copy [&_p]:text-[15px] [&_p]:leading-[1.75] [&_p]:text-copy [&_p+p]:mt-3 [&_ul]:my-3 [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-1.5 [&_ul]:pl-[22px]">
+        <Container className="max-w-[820px] [&_a]:text-brand [&_a]:underline [&_h2]:mb-3 [&_h2]:mt-9 [&_h2]:text-[20px] [&_h2]:font-medium [&_h2]:tracking-[-.015em] [&_h2:first-child]:mt-0 [&_li]:text-[15px] [&_li]:leading-[1.75] [&_li]:text-copy [&_p]:text-[15px] [&_p]:leading-[1.75] [&_p]:text-copy [&_p+p]:mt-3 [&_ul]:my-3 [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-1.5 [&_ul]:pl-[22px]">
           {children}
-          <nav className="mt-[60px] rounded-card bg-white p-6 [&_a]:no-underline">
+          <nav className="mt-10 rounded-card bg-white p-6 [&_a]:no-underline">
             <p className="mb-3 text-[13px]! font-semibold uppercase tracking-[.06em] text-grey!">Other legal documents</p>
             <div className="flex flex-wrap gap-2">
               {LEGAL_LINKS.filter(([, to]) => to !== pathname).map(([label, to]) => (
@@ -28,10 +28,10 @@ function LegalPage({ title, first, second, updated = UPDATED, children }) {
   );
 }
 
-const Mail = () => <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
+export const Mail = () => <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
 
 /* The standard statement of who we are and what our licence covers */
-function LicenceStatement() {
+export function LicenceStatement() {
   return (
     <p>
       {SITE.name} (“Bhaarat Sky”, “we”, “us”) is a limited liability company (single owner) registered in Dubai, United Arab Emirates. We are
@@ -47,6 +47,7 @@ function LicenceStatement() {
    --------------------------------------------------------- */
 const LICENCE_ROWS = [
   ['Legal name', SITE.name],
+  ['Legal name (Arabic)', <span lang="ar" dir="rtl">{SITE.nameAr}</span>],
   ['Licensed activity', LICENCE.activity],
   ['Issuing authority', LICENCE.authority],
   ['Commercial licence no.', LICENCE.number],
@@ -84,7 +85,7 @@ function LicenceDetails({ rows }) {
 
 export function Licences() {
   return (
-    <LegalPage title="Licences & Regulation" first="Licences &" second="Regulation." updated="23 November 2026">
+    <LegalPage title="Licences & Regulation" first="Licences &" second="Regulation." updated="31 December 2026">
       <h2>1. Our licences</h2>
       <LicenceStatement />
       <h3 className="mt-6 text-lg font-medium">Capital Market Authority licence</h3>
@@ -103,24 +104,30 @@ export function Licences() {
         official licence document. A copy is available on request at <Mail />.
       </p>
 
-      <h2>2. What our licence covers</h2>
-      <p>Our licence permits us to introduce clients to financial services. In practice, this means we:</p>
+      <h2>2. What our licences cover</h2>
+      <p>
+        <strong>Our CMA licence</strong> is in the Fifth Category and covers one financial activity: Introduction.{' '}
+        <strong>Our Dubai commercial licence</strong> is our company’s trade licence, for the activity “{LICENCE.activity}”. In practice, this means
+        we:
+      </p>
       <ul>
-        <li>discuss your needs and provide general information about types of financial products and providers;</li>
-        <li>check basic eligibility and give you a written disclosure before any introduction;</li>
-        <li>introduce you, with your consent, to third-party institutions that hold their own licences.</li>
+        <li>discuss your needs and provide general information about brokers, accounts and risks;</li>
+        <li>check your eligibility and identity, and give you a written disclosure before any introduction;</li>
+        <li>introduce you, with your consent, to third-party brokers that hold their own licences.</li>
       </ul>
 
-      <h2>3. What our licence does not cover</h2>
+      <h2>3. What our licences do not cover</h2>
+      <p>{CMA_LICENCE.notice}</p>
       <p>
         We are not licensed as, and do not act as, a bank, finance company, broker, dealer, insurer, insurance broker, investment manager or
         investment adviser. We therefore do not:
       </p>
       <ul>
         <li>accept, hold, transfer or manage client money or assets;</li>
-        <li>open accounts, approve credit, issue insurance policies or execute trades;</li>
+        <li>open accounts or execute trades;</li>
+        <li>offer banking, lending, insurance or wealth management services;</li>
         <li>give personal investment, tax or legal advice, or manage portfolios;</li>
-        <li>guarantee approvals, rates, returns or any other outcome.</li>
+        <li>guarantee approvals, returns or any other outcome.</li>
       </ul>
 
       <h2>4. Regulation of the providers we introduce</h2>
@@ -129,7 +136,6 @@ export function Licences() {
         its own regulator. Depending on the provider, this may be:
       </p>
       <ul>
-        <li><strong>Central Bank of the UAE (CBUAE):</strong> banks, finance companies, exchange houses and insurers.</li>
         <li><strong>Capital Market Authority (formerly the Securities and Commodities Authority):</strong> securities, commodities and investment firms at the federal level.</li>
         <li><strong>Dubai Financial Services Authority (DFSA):</strong> firms in the Dubai International Financial Centre.</li>
         <li><strong>Financial Services Regulatory Authority (FSRA):</strong> firms in Abu Dhabi Global Market.</li>
@@ -142,7 +148,7 @@ export function Licences() {
 
       <h2>5. Client money</h2>
       <p>
-        We never receive client funds. Deposits, repayments, premiums and withdrawals take place only between you and the provider, and only from
+        We never receive client funds. Deposits and withdrawals take place only between you and the provider, and only from
         and to accounts in your own name. If anyone asks you to pay money to {SITE.short} for a financial product, do not pay, and contact us at{' '}
         <Mail />.
       </p>
@@ -220,7 +226,7 @@ export function Licences() {
    --------------------------------------------------------- */
 export function CookiePolicy() {
   return (
-    <LegalPage title="Cookie Policy" first="Cookie" second="Policy.">
+    <LegalPage title="Cookie Policy" first="Cookie" second="Policy." updated="31 December 2026">
       <h2>1. What cookies are</h2>
       <p>
         Cookies are small text files placed on your device when you visit a website. Similar technologies include local storage and embedded
@@ -229,7 +235,7 @@ export function CookiePolicy() {
       <h2>2. Cookies we use</h2>
       <ul>
         <li><strong>Strictly necessary:</strong> technologies needed for the website to load and work correctly. These cannot be switched off.</li>
-        <li><strong>Third-party content:</strong> our website loads fonts from Google Fonts and an embedded map from Google Maps on the Contact page. These services may set their own cookies or collect technical data, under their own privacy policies.</li>
+        <li><strong>Third-party content:</strong> our website loads fonts from Google Fonts. Google may collect technical data, such as your IP address, under its own privacy policy.</li>
       </ul>
       <p>We do not currently use advertising cookies. If we introduce analytics or marketing cookies in future, we will update this policy and, where required, ask for your consent first.</p>
       <h2>3. Managing cookies</h2>
@@ -248,7 +254,7 @@ export function CookiePolicy() {
    --------------------------------------------------------- */
 export function Complaints() {
   return (
-    <LegalPage title="Complaints Policy" first="Complaints" second="Policy.">
+    <LegalPage title="Complaints Policy" first="Complaints" second="Policy." updated="31 December 2026">
       <h2>1. Our commitment</h2>
       <p>
         We want every client to be treated fairly. You have the right to complain, and we are committed to resolving every complaint promptly,
@@ -298,7 +304,7 @@ export function Complaints() {
 
       <h2>5. Complaints about a provider</h2>
       <p>
-        Accounts, loans, policies, claims, trades, deposits and withdrawals are the responsibility of the provider you were introduced to. Please
+        Accounts, trades, deposits and withdrawals are the responsibility of the provider you were introduced to. Please
         raise these complaints directly with the provider, using its complaints process. Each provider must handle complaints under the rules of
         its own regulator, and you may be able to escalate to that regulator or its dispute-resolution body. We will gladly help you understand who
         to contact.
@@ -313,7 +319,8 @@ export function Complaints() {
         <li>
           <strong>Capital Market Authority (CMA):</strong> where the CMA supervises our introduction activity, it can review complaints against us,
           including through mediation and conciliation. If a matter is not settled, the parties may appeal the CMA’s determination or take the
-          matter to the Dubai Courts. We will give you the CMA’s contact details on request.
+          matter to the Dubai Courts. You can find its complaint service at{' '}
+          <a href="https://www.uaecma.gov.ae/en/home.aspx" target="_blank" rel="noreferrer">www.uaecma.gov.ae</a>.
         </li>
         <li>
           <strong>Department of Economy and Tourism, Dubai:</strong> which issued our commercial licence, including through its consumer-protection
@@ -525,10 +532,11 @@ export function AmlPolicy() {
 
 export function RiskDisclosure() {
   return (
-    <LegalPage title="Risk Disclosure" first="Risk" second="Disclosure.">
+    <LegalPage title="Risk Disclosure" first="Risk" second="Disclosure." updated="31 December 2026">
       <h2>1. Our role</h2>
       <LicenceStatement />
-      <p>We provide general information and may introduce eligible clients to third-party regulated providers.</p>
+      <p>{CMA_LICENCE.notice}</p>
+      <p>We provide general information and may introduce eligible clients to third-party licensed brokers.</p>
       <p>
         We are not a bank, broker, lender or custodian. We do not accept, hold or transfer client funds or assets, open accounts on your behalf or
         execute transactions. Any account you open, and any product you use, is provided by the relevant third-party provider under its own terms,
@@ -537,36 +545,51 @@ export function RiskDisclosure() {
       <h2>2. No guarantee of outcome</h2>
       <p>
         All financial products carry risk. The value of investments can fall as well as rise, and you may get back less than you put in. Past
-        performance is not a reliable indicator of future results. No approval, rate, return or other financial outcome is guaranteed by us or by
+        performance is not a reliable indicator of future results. No approval, return or other financial outcome is guaranteed by us or by
         any information on this website.
       </p>
       <h2>3. Key risks to understand</h2>
       <ul>
-        <li><strong>Credit and borrowing risk:</strong> borrowing must be repaid with interest or profit, and missed payments can affect your credit record.</li>
         <li><strong>Market risk:</strong> prices can move sharply due to economic, political or market events.</li>
-        <li><strong>Leverage risk:</strong> leveraged or margined products, such as CFDs and forex, can magnify losses as well as gains, and you may lose all of your invested capital.</li>
+        <li><strong>Leverage risk:</strong> leveraged or margined products, such as CFDs and forex, can magnify losses as well as gains, and you may lose all of your invested capital. Depending on the provider’s terms and the law, you may lose more than your first deposit.</li>
         <li><strong>Liquidity risk:</strong> some products may be difficult to sell quickly or at a fair price.</li>
         <li><strong>Currency risk:</strong> exchange-rate movements can affect the value of products in foreign currencies.</li>
         <li><strong>Digital-asset risk:</strong> crypto CFDs and other digital-asset products can be extremely volatile and are subject to evolving regulation.</li>
-        <li><strong>Insurance limits:</strong> every policy has exclusions, limits and an excess; read the policy wording before you buy.</li>
+        <li><strong>Complex-product risk:</strong> derivatives, CFDs and structured products can be difficult to understand and are not suitable for everyone.</li>
+        <li><strong>Technology risk:</strong> system failures, delays, fraud, unauthorised access or data incidents can interrupt a service or cause a loss.</li>
+        <li><strong>Legal and tax risk:</strong> your rights, protections and tax treatment depend on the country and may change.</li>
         <li><strong>Provider risk:</strong> the performance, solvency and conduct of a third-party provider are outside our control, and investor protection differs between jurisdictions.</li>
       </ul>
-      <h2>4. General information only</h2>
+      <h2>4. Brokers outside the UAE</h2>
+      <p>
+        If the broker is outside the UAE, the Capital Market Authority may not supervise it. UAE rules on complaints, compensation, insolvency and
+        investor protection may not apply, and you may have to take action in another country to enforce your rights. Check which company will
+        hold your account, its regulator and its country before you agree.
+      </p>
+      <h2>5. How we are paid and conflicts of interest</h2>
+      <p>
+        We may receive a fee or commission from the broker we introduce you to. It may depend on whether you open an account or how much you trade.
+        This can create a conflict of interest, because we may benefit if you go ahead. We tell you about any such fee in writing before you
+        decide, and you can ask us for more information at any time.
+      </p>
+      <h2>6. General information only</h2>
       <p>
         Information on this website and in our conversations is general in nature. It does not take full account of your personal objectives,
         financial situation or needs and is not a personal recommendation. You should consider whether a product is appropriate for you and, where
         necessary, seek independent financial, tax or legal advice.
       </p>
-      <h2>5. Your responsibilities</h2>
+      <h2>7. Your responsibilities</h2>
       <ul>
         <li>Read each provider’s terms, fees and risk disclosures before opening an account.</li>
         <li>Verify the provider’s licence with its regulator.</li>
         <li>Only commit money you can afford to have at risk.</li>
         <li>Keep your account credentials private and never share them with us.</li>
+        <li>Never send money or assets to us. Follow only payment instructions you have verified with the broker.</li>
+        <li>Tell us immediately if you suspect fraud or someone pretending to be us.</li>
       </ul>
-      <h2>6. Availability</h2>
+      <h2>8. Availability</h2>
       <p>Products and services offered by providers vary and may not be available to every client. Availability depends on the provider, your eligibility and the law that applies to you.</p>
-      <h2>7. How we manage our own risks</h2>
+      <h2>9. How we manage our own risks</h2>
       <p>
         Under our Risk Management Policy, we identify, assess, control and monitor the risks in our own business so that we can keep serving
         clients reliably and in line with our regulatory obligations.
@@ -582,7 +605,9 @@ export function RiskDisclosure() {
       </ul>
       <p>These measures protect our own operations. They do not reduce the risks of any product you take out with a provider, which are described above.</p>
 
-      <h2>8. Contact</h2>
+      <h2>10. Your legal rights</h2>
+      <p>Nothing in this disclosure removes or limits any right, duty or protection that cannot be excluded by law.</p>
+      <h2>11. Contact</h2>
       <p>If you have any questions about this disclosure, please <Link to="/contact">contact us</Link> or email <Mail />.</p>
     </LegalPage>
   );
@@ -590,7 +615,7 @@ export function RiskDisclosure() {
 
 export function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" first="Privacy" second="Policy.">
+    <LegalPage title="Privacy Policy" first="Privacy" second="Policy." updated="31 December 2026">
       <h2>1. Who we are</h2>
       <p>
         This policy explains how we handle personal information. We aim to process personal data in line with applicable UAE law, including
@@ -600,41 +625,71 @@ export function Privacy() {
       <h2>2. Information we collect</h2>
       <ul>
         <li><strong>Information you provide:</strong> your name, email address, phone number, the type of client you are, and the details of your enquiry.</li>
-        <li><strong>Eligibility information:</strong> information you choose to share so we can check whether an introduction is appropriate.</li>
+        <li><strong>Identity information, if you want to be introduced:</strong> date of birth, nationality, residential address and a copy of your passport or another official photo ID. We may verify these over a video call.</li>
+        <li><strong>Business information:</strong> company documents and the identity of owners, senior managers and authorised persons.</li>
+        <li><strong>Due diligence information:</strong> the results of sanctions and politically exposed person checks and, where needed, evidence of your source of funds and wealth.</li>
+        <li><strong>Information from the provider:</strong> where its terms and the law allow, whether your account was opened and the trading volume used to work out our fee.</li>
         <li><strong>Website data:</strong> basic technical information such as browser type, device and pages visited, where collected by our website or hosting provider.</li>
       </ul>
-      <p>Please do not send us account passwords, authentication codes or payment card details.</p>
+      <p>
+        You do not need to send documents with an enquiry. If you do not provide the information the law requires, we cannot introduce you. Please do
+        not send us account passwords, authentication codes or payment card details.
+      </p>
       <h2>3. How we use information</h2>
       <ul>
         <li>To respond to your enquiry and check your eligibility</li>
+        <li>To verify your identity and carry out anti-money-laundering and sanctions checks required by law</li>
         <li>To prepare your written disclosure and make an introduction</li>
         <li>To share your details with a provider, but only after you agree to be introduced</li>
         <li>To keep appropriate business records and meet our legal obligations</li>
         <li>To maintain and protect the security of our website</li>
       </ul>
-      <h2>4. Sharing and retention</h2>
+      <h2>4. Our legal reasons for using information</h2>
+      <ul>
+        <li><strong>Your request or consent:</strong> to answer your enquiry and share your details with a provider you agree to meet.</li>
+        <li><strong>Legal obligations:</strong> to verify identity, carry out anti-money-laundering and sanctions checks, handle complaints and keep required records.</li>
+        <li><strong>Other reasons UAE law allows:</strong> to protect our website, prevent fraud and establish or defend legal claims.</li>
+      </ul>
+      <p>If you withdraw your consent, we may still need to keep or use some information where the law requires it.</p>
+      <h2>5. Sharing and retention</h2>
       <p>
         We do not sell your personal information. We share it only where necessary: with a provider you have agreed to be introduced to, with
-        service providers who support our business (for example, email or website hosting), or where required by law or a competent authority.
+        service providers who support our business (for example, email, website hosting or sanctions screening), or where required by law or a competent authority.
       </p>
-      <p>We keep personal information only for as long as needed for the purposes above or as required by law, after which it is securely deleted.</p>
-      <h2>5. Your rights</h2>
+      <p>Some of these recipients may be outside the UAE. We transfer personal information abroad only as UAE law permits.</p>
+      <ul>
+        <li><strong>Due diligence records:</strong> at least six years from the end of the business relationship.</li>
+        <li><strong>Complaint records:</strong> at least ten years from the date we received the complaint.</li>
+        <li><strong>Other information:</strong> only for as long as needed for the purposes above or as required by law.</li>
+      </ul>
+      <p>After that, it is securely deleted.</p>
+      <h2>6. Your rights</h2>
       <p>
         Subject to applicable law, you may ask to access, correct or delete your personal information, object to or restrict certain processing,
-        and withdraw your consent at any time. You may also opt out of non-essential communications. To make a request, please contact us.
+        ask us to transfer your information where the law allows, and withdraw your consent at any time. You may also opt out of non-essential
+        communications. To make a request, please contact us. We may need to verify your identity first.
       </p>
-      <h2>6. Cookies</h2>
+      <p>If you are not satisfied with our answer, you may complain to the UAE Data Office, where available, or another competent authority.</p>
+      <h2>7. Children</h2>
       <p>
-        Our website uses only the technologies needed for it to function. Embedded third-party content, such as maps or fonts, may be subject to
-        the privacy policies of those third parties. You can control cookies through your browser settings.
+        This website and our service are for people aged 18 or over. We do not knowingly collect information from children. If you believe a child
+        has sent us information, please tell us and we will delete it unless the law requires us to keep it.
       </p>
-      <h2>7. Security and confidentiality</h2>
+      <h2>8. Cookies</h2>
+      <p>
+        We do not use advertising cookies. Our website loads fonts from Google, which has its own privacy policy. See our <Link to="/cookie-policy">Cookie Policy</Link>.
+      </p>
+      <h2>9. Security and confidentiality</h2>
       <p>
         Everyone who works for us is bound by confidentiality obligations under our Code of Conduct and may access client information only where
         needed for their role. Access to our premises and systems is restricted, and onboarding and KYC data is subject to dual review.
       </p>
       <p>We take reasonable technical and organisational measures to protect personal information. However, no transmission over the internet is completely secure.</p>
-      <h2>8. Changes and contact</h2>
+      <p>
+        If we suspect a personal data breach, we will assess it, act to contain it and keep a record. We will notify the competent authority and
+        the people affected where the law requires.
+      </p>
+      <h2>10. Changes and contact</h2>
       <p>
         We may update this policy from time to time, and the latest version will always be available on this page. For any privacy questions or
         requests, email <Mail /> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.
@@ -645,7 +700,7 @@ export function Privacy() {
 
 export function Terms() {
   return (
-    <LegalPage title="Terms & Conditions" first="Terms &" second="Conditions.">
+    <LegalPage title="Terms & Conditions" first="Terms &" second="Conditions." updated="31 December 2026">
       <h2>1. About these terms</h2>
       <p>
         These terms govern your use of this website and any enquiry you make through it. By using the website, you agree to these terms.
@@ -654,8 +709,8 @@ export function Terms() {
       <h2>2. Our services</h2>
       <p>
         In line with our licence, we act solely as an introducer. Our services consist of understanding your needs, checking your eligibility,
-        providing a written disclosure and, where appropriate, introducing you to a third-party regulated provider. See{' '}
-        <Link to="/licences-and-regulation">Licences &amp; Regulation</Link> for exactly what our licence does and does not cover.
+        providing a written disclosure and, where appropriate, introducing you to a third-party licensed broker. See{' '}
+        <Link to="/about#licences">About Us</Link> for our licence details.
       </p>
       <p>
         We do not accept client funds, open accounts, approve applications or execute transactions. Any agreement for a financial product is made
@@ -671,41 +726,55 @@ export function Terms() {
         financial product. We take reasonable care to keep it accurate, but we do not guarantee that it is complete or up to date. Please read our{' '}
         <Link to="/risk-disclosure">Risk Disclosure</Link>.
       </p>
-      <h2>4. Acceptable use</h2>
+      <h2>4. No trading or payments through this website</h2>
+      <p>
+        This website does not accept trading instructions, deposits, withdrawals or transfers of money or any other assets, including virtual
+        assets. Never send account passwords, security codes or money through our contact form. Give trading instructions only to your broker,
+        through its own verified channels.
+      </p>
+      <h2>5. Acceptable use</h2>
       <ul>
         <li>Use the website only for lawful purposes.</li>
         <li>Do not attempt to interfere with the website’s security or operation.</li>
-        <li>Do not submit false, misleading or third-party information without permission.</li>
+        <li>Do not submit false or misleading information, or another person’s information without permission.</li>
+        <li>Do not pretend to be another person, or introduce harmful software.</li>
       </ul>
-      <h2>5. Intellectual property</h2>
+      <p>We may restrict or block access to the website if we reasonably believe that these terms or the law have been broken.</p>
+      <h2>6. Intellectual property</h2>
       <p>
         The website’s content, design and branding belong to {SITE.name} or its licensors. You may view and print pages for personal,
         non-commercial use, but you may not reproduce or distribute them without our written permission.
       </p>
-      <h2>6. Third-party links and providers</h2>
+      <h2>7. Third-party links and providers</h2>
       <p>
         The website may link to third-party websites or services. We are not responsible for their content, products or practices, and an
         introduction to a provider does not mean we guarantee its performance.
       </p>
-      <h2>7. Limitation of liability</h2>
+      <h2>8. Limitation of liability</h2>
       <p>
         To the extent permitted by law, we are not liable for any loss arising from your use of this website or from decisions you make based on
         its general content, or from the products, services or conduct of any third-party provider.
       </p>
-      <h2>8. Eligibility and restricted jurisdictions</h2>
+      <p>
+        Nothing in these terms excludes any right or liability that cannot be excluded by law, including liability for fraud or deliberate
+        misconduct.
+      </p>
+      <h2>9. Eligibility and restricted jurisdictions</h2>
       <p>
         Our services are intended for individuals aged 18 or over and for businesses resident or established in the United Arab Emirates. Nothing
         on this website is an offer, solicitation or recommendation in any jurisdiction where it would be unlawful. Providers we introduce may
         apply their own restrictions on residence and nationality.
       </p>
-      <h2>9. Complaints</h2>
+      <h2>10. Complaints</h2>
       <p>If you are unhappy with our service, please follow our <Link to="/complaints">Complaints Policy</Link>.</p>
-      <h2>10. Governing law</h2>
+      <h2>11. Governing law</h2>
       <p>
         These terms are governed by the laws of the Emirate of Dubai and the federal laws of the United Arab Emirates. Any dispute will be subject
         to the jurisdiction of the courts of Dubai.
       </p>
-      <h2>11. Changes and contact</h2>
+      <h2>12. If part of these terms is not valid</h2>
+      <p>If any part of these terms is found to be invalid or unenforceable, the rest continues to apply.</p>
+      <h2>13. Changes and contact</h2>
       <p>We may update these terms from time to time. For questions, please <Link to="/contact">contact us</Link> or email <Mail />.</p>
     </LegalPage>
   );
